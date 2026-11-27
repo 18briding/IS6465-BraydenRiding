@@ -1,0 +1,7 @@
+<?php
+require_once 'includes/db.php'; require_once 'includes/auth.php'; require_once 'includes/authorization.php'; require_once 'services/giftcardService.php';
+requireRole(['Customer', 'Admin']); $pdo=openDatabase(); $cards=getAllGiftCards($pdo);
+$stmt=$pdo->prepare('SELECT points FROM ACCOUNT WHERE userId=?'); $stmt->execute([(int)$_SESSION['user_id']]); $account=$stmt->fetch();
+require_once 'includes/header.php'; require_once 'includes/nav.php'; ?>
+<section><h2>Redeem a Gift Card</h2><p class="points-summary">Available reward points: <strong><?php echo htmlspecialchars(number_format($account['points'] ?? 0)); ?></strong></p>
+<div class="card-grid"><?php foreach($cards as $card): ?><div class="card-item"><h3><?php echo htmlspecialchars($card['cardName']);?></h3><?php $imgName=getCardImageFileName($card['cardName']);?><img src="images/<?php echo htmlspecialchars($imgName);?>" alt="<?php echo htmlspecialchars($card['cardName']);?> Gift Card"><p>Value: $<?php echo htmlspecialchars(number_format($card['cardValue'],2));?></p><p>Points: <?php echo htmlspecialchars(number_format($card['points']));?></p><form action="process-redemption.php" method="post" class="form-actions"><input type="hidden" name="card_id" value="<?php echo (int)$card['cardId'];?>"><button type="submit" class="btn">Redeem</button></form></div><?php endforeach;?></div></section><?php require_once 'includes/footer.php'; ?>
