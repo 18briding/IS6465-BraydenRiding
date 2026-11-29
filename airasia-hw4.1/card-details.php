@@ -38,17 +38,24 @@ require_once 'includes/nav.php';
                 </div>
             </div>
 
-            <!-- Action buttons required by workflow -->
-            <?php if (isAdmin()): ?><div class="action-buttons">
-                <a href="card-update.php?card_id=<?php echo $card['cardId']; ?>" class="btn btn-update">Update Gift Card</a>
-                <a href="card-delete.php?card_id=<?php echo $card['cardId']; ?>" class="btn btn-delete" onclick="return confirm('Are you sure you want to delete this gift card?');">Delete Gift Card</a>
-        
-            <?php endif; ?>
-            <form action="redeem.php" method="post" class="form-actions">
-                <input type="hidden" name="card_id" value="<?php echo (int)$card['cardId']; ?>">
-                <input type="hidden" name="source" value="details">
-                <button type="submit" class="btn">Redeem</button>
-            </form>
+                <!-- Admin-only Gift Card management actions -->
+                <?php if (isAdmin()): ?>
+                    <div class="action-buttons">
+                        <a href="card-update.php?card_id=<?php echo $card['cardId']; ?>" class="btn btn-update"> Update Gift Card</a>
+
+                        <a href="card-delete.php?card_id=<?php echo $card['cardId']; ?>" class="btn btn-delete" onclick="return confirm('Are you sure you want to delete this gift card?');"> Delete Gift Card</a>
+                    </div>
+                <?php endif; ?>
+
+                <!-- Available to the permitted redemption role -->
+                <form action="redeem.php" method="post" class="form-actions">
+                    <input type="hidden" name="card_id" value="<?php echo (int)$card['cardId']; ?>">
+                    <input type="hidden" name="source" value="details">
+
+                    <button type="submit" class="btn">
+                        Redeem
+                    </button>
+                </form>
             </div>
         <?php endif; ?>
     </section>
